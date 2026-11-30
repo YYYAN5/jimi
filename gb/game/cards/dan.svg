@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="440" viewBox="0 0 320 440">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="78%">
+      <stop offset="0" stop-color="#b98a3b"/>
+      <stop offset="0.58" stop-color="#5b3d16"/>
+      <stop offset="1" stop-color="#1d1206"/>
+    </radialGradient>
+    <linearGradient id="egg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf0"/><stop offset="1" stop-color="#e7d3a2"/>
+    </linearGradient>
+    <pattern id="grain" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#fff0bf" opacity=".19"/>
+      <path d="M8 13l5-5" stroke="#fff0bf" stroke-opacity=".1"/>
+    </pattern>
+  </defs>
+  <rect width="320" height="440" fill="url(#bg)"/>
+  <rect width="320" height="440" fill="url(#grain)"/>
+  <circle cx="160" cy="212" r="124" fill="none" stroke="#ffe6a3" stroke-opacity=".3" stroke-width="1.4"/>
+  <circle cx="160" cy="212" r="108" fill="none" stroke="#ffe6a3" stroke-opacity=".14" stroke-width="1"/>
+  <g transform="translate(160 245)" opacity=".75">
+    <ellipse cx="-71" cy="54" rx="54" ry="16" fill="#6a4a1b"/>
+    <ellipse cx="68" cy="58" rx="58" ry="17" fill="#6a4a1b"/>
+    <path d="M-112 50c12 28 38 43 112 43s102-15 114-42c-28 10-66 15-114 15s-84-5-112-16z" fill="#8a6328"/>
+  </g>
+  <text x="160" y="296" text-anchor="middle" font-family="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif" font-size="158">🥚</text>
+  <path d="M28 28h30M28 28v30M292 28h-30M292 28v30M28 412h30M28 412v-30M292 412h-30M292 412v-30" stroke="#ffe9b3" stroke-opacity=".5" stroke-width="1.4" fill="none"/>
+</svg>

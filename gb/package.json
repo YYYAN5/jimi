@@ -1,0 +1,16 @@
+{
+  "name": "chicken-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "鸡 · 元素牌局 —— 2–8 人远程联机版（零依赖 WebSocket 服务器）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check game/client.js && node --check game/engine.js"
+  },
+  "engines": {
+    "node": ">=16.20.2"
+  },
+  "keywords": ["game", "multiplayer", "websocket", "card-game"],
+  "license": "UNLICENSED"
+}

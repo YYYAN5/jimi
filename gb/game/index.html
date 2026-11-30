@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0a2229">
+<title>鸡 · 元素牌局 · 联机版</title>
+<link rel="stylesheet" href="style.css?v=20261105-newchars3">
+</head>
+<body>
+<div id="app" class="lobby-on">
+  <div class="artlayer" id="artlayer"></div>
+  <div class="veil"></div>
+  <div class="tablemat" aria-hidden="true">
+    <div class="table-rim"></div>
+    <div class="table-mark">✦ 元 素 牌 局 ✦</div>
+    <span class="tm-star tm1">✦</span><span class="tm-star tm2">✦</span>
+    <span class="tm-star tm3">✦</span><span class="tm-star tm4">✦</span>
+  </div>
+  <div class="frame"></div>
+
+  <div class="topbar">
+    <div class="ttl">✦ 鸡 · 元素牌局 <span class="dot">◆</span> <small id="turnNo">联机大厅</small></div>
+    <div class="tools">
+      <button id="btnRoom">房间</button>
+      <button id="btnRole" title="查看本局角色技能">角色</button>
+      <button id="btnRules">规则</button>
+    </div>
+  </div>
+
+  <div class="seats" id="seats"></div>
+
+  <div class="emblem">
+    <div class="r1"></div><div class="r2"></div><div class="r3"></div>
+    <span class="star s1">✦</span><span class="star s2">✦</span>
+    <span class="star s3">✦</span><span class="star s4">✦</span>
+    <div class="sig">鸡</div>
+  </div>
+  <div class="center" id="center"></div>
+
+  <div class="ticker" id="ticker"></div>
+  <div class="actionbar" id="actionbar"></div>
+
+  <div class="mezone">
+    <div class="mehead">
+      <div class="mewho">
+        <div class="portrait" id="myportrait" title="查看我的角色技能"></div>
+        <div class="info">
+          <div class="myident">
+            <b><span id="myname">你</span> <em id="mychar">派蒙</em></b>
+            <button class="name-skill" id="btnMySkills" title="查看我的角色技能">技能</button>
+            <button class="name-skill" id="btnCharAct" title="发动当前角色的主动技能" hidden>操作</button>
+          </div>
+          <div class="hpbar" id="myhp"></div>
+          <div class="chips" id="mychips"></div>
+          <div class="myequiprow"><span class="myequiplabel">装备</span><div class="myequip" id="myequip"></div></div>
+        </div>
+      </div>
+      <div class="meacts">
+        <button id="btnLog">战报</button>
+        <button class="primary" id="btnEnd">结束回合</button>
+      </div>
+    </div>
+    <div class="handwrap">
+      <div class="hand" id="hand"></div>
+    </div>
+  </div>
+
+  <div id="fx"></div>
+  <div class="splash" id="splash"></div>
+
+  <div class="netbanner" id="netbanner"></div>
+
+  <div class="lobby" id="lobby">
+    <div class="lobbycard">
+      <div id="lobbyHome">
+        <div class="lobby-mark">🐔</div>
+        <h1>鸡 · 元素牌局</h1>
+        <div class="lobby-sub">远程联机 · 2–8 人 · 房间码开局</div>
+        <div class="lobby-divider"></div>
+
+        <label class="field">
+          <span>你的名字</span>
+          <input id="playerName" maxlength="12" autocomplete="nickname" placeholder="输入昵称">
+        </label>
+
+        <div class="field-label">选择角色</div>
+        <div class="home-chars" id="homeChars"></div>
+
+        <button class="lobby-btn primary" id="btnCreate">创建房间</button>
+
+        <div class="lobby-or"><span>或加入朋友的房间</span></div>
+        <div class="joinrow">
+          <input id="joinCode" maxlength="5" autocomplete="off" spellcheck="false" placeholder="输入 5 位房间码">
+          <button class="lobby-btn" id="btnJoin">加入</button>
+        </div>
+        <div class="lobby-status" id="homeStatus">正在连接服务器…</div>
+        <div class="server-line" id="serverLine"></div>
+        <div class="lobby-links">
+          <button class="lobby-link" id="btnCharLibrary">角色技能图鉴</button>
+          <button class="lobby-link" id="btnRulesHome">查看规则</button>
+        </div>
+      </div>
+
+      <div id="lobbyRoom" hidden>
+        <div class="room-head">
+          <div>
+            <div class="room-label">房 间 码</div>
+            <div class="room-code" id="roomCodeText">-----</div>
+          </div>
+          <div class="room-head-actions">
+            <button class="mini-btn" id="btnCopyCode">复制</button>
+            <button class="mini-btn" id="btnCopyLink">邀请链接</button>
+            <button class="mini-btn danger" id="btnLeave">退出</button>
+          </div>
+        </div>
+
+        <div class="room-share">
+          <div class="rs-head">
+            <span>朋友打开这个地址，再输入房间码</span>
+            <span class="server-tag" id="roomServerTag">服务器 #</span>
+          </div>
+          <div class="rs-url-row">
+            <code id="roomUrl">—</code>
+            <button class="mini-btn" id="btnCopyUrl">复制地址</button>
+            <button class="mini-btn" id="btnCycleUrl" hidden>换地址</button>
+          </div>
+          <div class="room-share-hint" id="roomShareHint"></div>
+        </div>
+
+        <div class="lobby-divider tight"></div>
+        <div class="section-label">牌 桌 <span id="lobbyCount">0/8</span></div>
+        <div class="lobby-players" id="lobbyPlayers"></div>
+
+        <div class="section-label">我的角色 <button class="mini-btn" id="btnRoomRoster">本局角色</button></div>
+        <div class="room-chars" id="lobbyChars"></div>
+        <div class="lobby-tip">点击上方玩家或「本局角色」，可查看每个人的技能。</div>
+
+        <div class="mode-row">
+          <span class="mode-label">游戏模式</span>
+          <button class="mode-btn" id="modeBattle">全面战场</button>
+          <button class="mode-btn" id="modeFirezone">烽火地带 · 4+</button>
+        </div>
+        <div class="lobby-hint" id="lobbyHint"></div>
+        <div class="lobby-actions">
+          <button class="lobby-btn primary" id="btnReady">准备</button>
+          <button class="lobby-btn" id="btnStart" hidden>开始牌局</button>
+          <button class="lobby-btn ghost" id="btnAddBot" hidden>+ 电脑</button>
+        </div>
+
+        <div class="lobby-chat">
+          <div class="section-label">房间聊天</div>
+          <div class="chatlog" id="lobbyChat"></div>
+          <div class="chatsend">
+            <input id="lobbyChatInput" maxlength="120" autocomplete="off" placeholder="说点什么…">
+            <button class="mini-btn" id="btnLobbySend">发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="sheet" id="sheet"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="rotate-hint">
+    <div class="rh-icon">▭</div>
+    <b>请 横 屏 游 玩</b>
+    <span>牌桌已切换为 16:9 横屏布局<br>旋转设备，或使用横屏窗口继续对局</span>
+  </div>
+</div>
+
+<script src="assets.js?v=20261105-newchars3"></script>
+<script src="engine.js?v=20261105-newchars3"></script>
+<script src="client.js?v=20261105-newchars3"></script>
+</body>
+</html>

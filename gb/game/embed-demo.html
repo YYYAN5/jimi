@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2229">
+  <title>鸡 · 元素牌局｜嵌入预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(12px, 3vw, 36px);
+      color: #f4ecd5;
+      background: radial-gradient(ellipse at 50% 0, #19444a 0, #09191f 65%);
+      font-family: system-ui, "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(1200px, 100%); margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: clamp(20px, 3vw, 30px); }
+    p { margin: 0 0 20px; color: #c6c6b2; }
+    .game { width: 100%; aspect-ratio: 16 / 9; min-height: 360px; overflow: hidden; border: 1px solid #cba96866; border-radius: 16px; background: #0a2229; box-shadow: 0 20px 70px #0008; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 600px) { .game { min-height: 280px; aspect-ratio: 4 / 3; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>✦ 鸡 · 元素牌局</h1>
+    <p>联机卡牌游戏，可直接嵌入个人网页。</p>
+    <div class="game">
+      <iframe src="./" title="鸡 · 元素牌局" allow="fullscreen" loading="lazy"></iframe>
+    </div>
+  </main>
+</body>
+</html>

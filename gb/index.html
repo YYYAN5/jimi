@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03050b">
+  <meta name="description" content="鸡 · 元素牌局，点击星空开启一场牌局。">
+  <title>鸡 · 元素牌局</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4f1ff;
+      --muted: #9595ad;
+      --gold: #f0d6a0;
+      --violet: #a99cfb;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
+    body {
+      overflow: hidden;
+      background: #03050b;
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    .universe {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      cursor: crosshair;
+      background:
+        radial-gradient(ellipse at 50% 45%, #121528 0, #090b15 38%, #03050b 76%),
+        #03050b;
+    }
+    .universe::before, .universe::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+    }
+    .universe::before {
+      inset: -28%;
+      opacity: .56;
+      background:
+        radial-gradient(ellipse at 24% 30%, #5b4f9420 0, transparent 36%),
+        radial-gradient(ellipse at 74% 66%, #29487a1d 0, transparent 38%),
+        radial-gradient(ellipse at 50% 50%, transparent 24%, #0008 80%);
+      filter: blur(34px);
+      animation: nebula-drift 26s ease-in-out infinite alternate;
+    }
+    .universe::after {
+      inset: 0;
+      opacity: .2;
+      background-image: repeating-linear-gradient(0deg, #ffffff05 0, #ffffff05 1px, transparent 1px, transparent 3px);
+      mix-blend-mode: soft-light;
+    }
+    #sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    .topline {
+      position: absolute;
+      top: max(30px, env(safe-area-inset-top));
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transform: translateX(-50%);
+      color: #b9b2d5;
+      font-size: 10px;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: .75;
+    }
+    .topline::before, .topline::after { width: 32px; height: 1px; content: ""; background: linear-gradient(90deg, transparent, #b6a8ee70); }
+    .topline::after { transform: rotate(180deg); }
+    .content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      width: min(92vw, 720px);
+      padding: 32px 0;
+      text-align: center;
+      transform: translateY(-2vh);
+      pointer-events: none;
+    }
+    .sigil {
+      position: relative;
+      display: grid;
+      width: clamp(74px, 10vw, 106px);
+      aspect-ratio: 1;
+      place-items: center;
+      margin-bottom: 30px;
+      border: 1px solid #d6c3ff4d;
+      border-radius: 50%;
+      color: #f2e8ff;
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: clamp(32px, 5vw, 46px);
+      text-shadow: 0 0 24px #c4a9ffbd;
+      background: radial-gradient(circle, #8770bb27, #5a478611 67%, transparent 70%);
+      box-shadow: 0 0 48px #7b67d521, inset 0 0 25px #a891e916;
+      animation: sigil-breathe 5s ease-in-out infinite;
+    }
+    .sigil::before, .sigil::after {
+      position: absolute;
+      inset: -9px;
+      border: 1px solid #e0d4ff1c;
+      border-radius: 50%;
+      content: "";
+    }
+    .sigil::after { inset: -17px; border-color: #e0d4ff10; }
+    h1 {
+      margin: 0;
+      font-family: "Microsoft YaHei", "Songti SC", serif;
+      font-size: clamp(34px, 6.8vw, 68px);
+      font-weight: 400;
+      letter-spacing: .2em;
+      line-height: 1.25;
+      padding-left: .2em;
+      text-shadow: 0 4px 32px #a38edb37;
+    }
+    .subtitle {
+      margin: 18px 0 0;
+      color: #9d9bad;
+      font-size: clamp(11px, 1.8vw, 14px);
+      letter-spacing: .42em;
+      padding-left: .42em;
+    }
+    .action-slot { min-height: 94px; padding-top: 31px; }
+    .begin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-width: 190px;
+      min-height: 54px;
+      padding: 0 27px;
+      border: 1px solid #e8d5ad91;
+      border-radius: 999px;
+      color: #f7e7c3;
+      background: #e2ceaa0a;
+      box-shadow: 0 0 32px #e3ceaa0d, inset 0 0 18px #e3ceaa08;
+      font: inherit;
+      font-size: 13px;
+      letter-spacing: .28em;
+      text-decoration: none;
+      padding-left: calc(27px + .28em);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .75s ease, transform .75s cubic-bezier(.2,.8,.2,1), background .25s, box-shadow .25s;
+      pointer-events: none;
+    }
+    .begin .arrow { font-size: 18px; line-height: 1; transition: transform .25s; }
+    .begin:hover, .begin:focus-visible {
+      outline: none;
+      background: #e2ceaa18;
+      box-shadow: 0 0 44px #e3ceaa20, inset 0 0 18px #e3ceaa10;
+    }
+    .begin:hover .arrow { transform: translateX(4px); }
+    .ready .begin { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .hint {
+      position: absolute;
+      bottom: max(34px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      color: #88879b;
+      font-size: 10px;
+      letter-spacing: .25em;
+      white-space: nowrap;
+      transition: opacity .5s ease;
+    }
+    .ready .hint { opacity: 0; }
+    .meteor {
+      position: absolute;
+      z-index: 2;
+      top: 12%;
+      left: 66%;
+      width: clamp(190px, 35vw, 420px);
+      height: 2px;
+      opacity: 0;
+      transform: rotate(-34deg);
+      transform-origin: right center;
+      background: linear-gradient(90deg, transparent 0%, #aaa3ff12 52%, #d7ceffb8 89%, #fff 100%);
+      filter: drop-shadow(0 0 8px #c1b5ff) drop-shadow(0 0 20px #8f7bff96);
+      pointer-events: none;
+    }
+    .meteor::after {
+      position: absolute;
+      top: 50%; right: -2px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      content: "";
+      background: white;
+      box-shadow: 0 0 12px 4px #d9d0ff, 0 0 28px 8px #9e8eff8c;
+      transform: translateY(-50%);
+    }
+    .shoot .meteor { animation: meteor-fall 1.35s cubic-bezier(.15,.65,.35,1) forwards; }
+    .shoot .sigil { animation: sigil-flash .8s ease-out; }
+    .corner-mark {
+      position: absolute;
+      right: 30px;
+      bottom: max(30px, env(safe-area-inset-bottom));
+      color: #626276;
+      font-size: 9px;
+      letter-spacing: .2em;
+    }
+    @keyframes meteor-fall {
+      0% { opacity: 0; transform: translate3d(8vw,-8vh,0) rotate(-34deg) scaleX(.45); }
+      12% { opacity: 1; }
+      70% { opacity: .95; }
+      100% { opacity: 0; transform: translate3d(-65vw,66vh,0) rotate(-34deg) scaleX(1.12); }
+    }
+    @keyframes sigil-flash { 0%,100% { filter: brightness(1); } 35% { filter: brightness(1.9); } }
+    @keyframes sigil-breathe { 50% { box-shadow: 0 0 60px #7b67d535, inset 0 0 34px #a891e926; } }
+    @keyframes nebula-drift { to { transform: translate3d(3%, -2%, 0) scale(1.06); } }
+    @media (max-width: 600px) {
+      .topline { top: max(24px, env(safe-area-inset-top)); font-size: 8px; letter-spacing: .22em; }
+      .topline::before, .topline::after { width: 20px; }
+      .content { transform: translateY(-1vh); }
+      .sigil { margin-bottom: 26px; }
+      .subtitle { letter-spacing: .28em; padding-left: .28em; }
+      .corner-mark { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      .begin { transition-duration: .01ms; }
+    }
+  </style>
+</head>
+<body>
+  <main class="universe" id="universe" aria-label="星空游戏主页">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="topline" aria-hidden="true">A little game beneath the stars</div>
+    <div class="meteor" id="meteor" aria-hidden="true"></div>
+    <section class="content">
+      <div class="sigil" aria-hidden="true">鸡</div>
+      <h1>元素牌局</h1>
+      <p class="subtitle">一场始于星空的相遇</p>
+      <div class="action-slot">
+        <a class="begin" id="begin" href="./game/" tabindex="-1" aria-hidden="true">
+          <span>开始游戏</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <div class="hint" id="hint">点击任意位置 · 唤醒流星</div>
+    <div class="corner-mark" aria-hidden="true">✦ &nbsp; CHICKEN · ELEMENTS &nbsp; ✦</div>
+  </main>
+  <script>
+    (function () {
+      'use strict';
+      var stage = document.getElementById('universe');
+      var canvas = document.getElementById('sky');
+      var ctx = canvas.getContext('2d');
+      var begin = document.getElementById('begin');
+      var started = false;
+      var stars = [];
+      var width = 0;
+      var height = 0;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var count = Math.min(260, Math.round(width * height / 5200));
+        stars = Array.from({ length: count }, function () {
+          return { x: Math.random() * width, y: Math.random() * height, r: Math.random() * 1.15 + .18, phase: Math.random() * Math.PI * 2, speed: Math.random() * .7 + .2, tint: Math.random() };
+        });
+      }
+
+      function draw(time) {
+        ctx.clearRect(0, 0, width, height);
+        var t = time * .001;
+        for (var i = 0; i < stars.length; i++) {
+          var star = stars[i];
+          var alpha = .24 + (Math.sin(t * star.speed + star.phase) + 1) * .33;
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+          ctx.fillStyle = star.tint > .82 ? 'rgba(196,185,255,' + alpha + ')' : 'rgba(237,239,255,' + alpha + ')';
+          ctx.fill();
+        }
+        window.requestAnimationFrame(draw);
+      }
+
+      function launch() {
+        if (started) return;
+        started = true;
+        stage.classList.add('shoot');
+        window.setTimeout(function () {
+          stage.classList.add('ready');
+          begin.removeAttribute('tabindex');
+          begin.removeAttribute('aria-hidden');
+          begin.focus({ preventScroll: true });
+        }, 1180);
+      }
+
+      stage.addEventListener('pointerdown', function (event) {
+        if (event.target === begin || begin.contains(event.target)) return;
+        launch();
+      });
+      window.addEventListener('keydown', function (event) {
+        if (!started && (event.code === 'Space' || event.code === 'Enter')) {
+          event.preventDefault();
+          launch();
+        }
+      });
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      window.requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
